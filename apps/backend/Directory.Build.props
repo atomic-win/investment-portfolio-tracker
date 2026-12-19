@@ -4,6 +4,8 @@
 		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<Verify_SponsorshipExemption>SmallRevenue</Verify_SponsorshipExemption>
+		<Verify_SponsorshipExemptionUntil>2027-12</Verify_SponsorshipExemptionUntil>
 	</PropertyGroup>
 
 	<ItemGroup>

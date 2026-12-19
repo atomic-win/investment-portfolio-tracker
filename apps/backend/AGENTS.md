@@ -30,6 +30,7 @@ dotnet test
 ```
 
 All tests use the [TUnit](https://github.com/thomhurst/TUnit) framework with [Verify](https://github.com/VerifyTests/Verify) snapshot testing.
+Review [Verify's exemption criteria](https://github.com/VerifyTests/Verify/blob/main/docs/maintenance-fee.md#exempt) before renewing `SmallRevenue` in `Directory.Build.props`. The end month must be at most 12 months ahead.
 
 ## Adding a New Endpoint
 
