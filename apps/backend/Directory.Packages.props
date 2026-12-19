@@ -14,10 +14,8 @@
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
     <PackageVersion Include="Dapper" Version="2.1.100" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
-    <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="11.0.1" />
 	<PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
-    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
     <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />
