@@ -1,33 +1,35 @@
-# Investment Portfolio Tracker API
+# Investment Portfolio Tracker
 
-Backend API Server for [Investment Portfolio Tracker WebApp](https://github.com/atomic-win/investment-portfolio-tracker-webapp)
+The [.NET 10 API](apps/backend/README.md) and [React webapp](apps/webapp/README.md)
+run as separate processes. Use the .NET 10 SDK and Node.js 24 with npm.
 
-## Tech Stack
+## Local development
 
-- .NET 10, FastEndpoints, Autofac, SQLite, HybridCache
-- TUnit + Verify for snapshot testing
-- WireMock.Net for external API mocking in E2E tests
+From the repository root, start the API in one terminal:
 
-## Getting Started
-
-```bash
-dotnet build
-dotnet test
+```sh
+cd apps/backend
+dotnet run --project src/InvestmentPortfolioTracker.Api --launch-profile http
 ```
 
-## Project Structure
+Set `VITE_GOOGLE_CLIENT_ID` in `apps/webapp/.env.local` for Google sign-in.
+Start the webapp in another terminal:
 
-| Project                                                            | Description                            |
-| ------------------------------------------------------------------ | -------------------------------------- |
-| `src/InvestmentPortfolioTracker.Api`                               | HTTP endpoints, validators, DTOs       |
-| `src/InvestmentPortfolioTracker.Core`                              | Interfaces, business logic             |
-| `src/InvestmentPortfolioTracker.Domain`                            | Domain models, value objects           |
-| `src/InvestmentPortfolioTracker.Infrastructure`                    | Repositories, API clients, persistence |
-| `tests/InvestmentPortfolioTracker.E2ETests`                        | End-to-end HTTP tests (primary suite)  |
-| `tests/InvestmentPortfolioTracker.Domain.UnitTests`                | Domain model contract tests            |
-| `tests/InvestmentPortfolioTracker.Api.UnitTests`                   | Validator tests                        |
-| `tests/InvestmentPortfolioTracker.Infrastructure.IntegrationTests` | Repository and API client tests        |
+```sh
+cd apps/webapp
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. The webapp calls http://localhost:5185/api.
+
+## Build and test
+
+| Working directory | Commands |
+| --- | --- |
+| `apps/backend` | `dotnet build && dotnet test` |
+| `apps/webapp` | `npm ci && npm run check && npm run build && npm run test` |
 
 ## License
 
-See [LICENSE](LICENSE).
+Both apps are source-available for viewing only. See [LICENSE](LICENSE) for details.
