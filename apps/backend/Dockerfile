@@ -3,11 +3,11 @@ WORKDIR /src
 COPY . .
 RUN dotnet publish src/InvestmentPortfolioTracker.Api -c Release -o /out --no-self-contained
 
-FROM mcr.microsoft.com/dotnet/aspnet:11.0
-RUN --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
-    apt-get update \
-    && apt-get install -y --no-install-recommends curl \
-    && install -d -o app -g app /data
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine
+RUN apk add --no-cache icu-libs icu-data-full tzdata \
+    && mkdir /data \
+    && chown app:app /data
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 WORKDIR /app
 COPY --from=build /out .
 USER app
