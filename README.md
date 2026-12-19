@@ -30,6 +30,6 @@ Open http://localhost:3000. The webapp calls http://localhost:5185/api.
 | `apps/backend` | `dotnet build && dotnet test` |
 | `apps/webapp` | `npm ci && npm run check && npm run build && npm run test` |
 
-## Licenses
+## License
 
-See the [server license](LICENSE) and [webapp license](apps/webapp/LICENSE).
+Both apps are source-available for viewing only. See [LICENSE](LICENSE) for details.

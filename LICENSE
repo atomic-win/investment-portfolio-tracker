@@ -1,12 +1,22 @@
-Copyright (c) 2026 atomic-win. All rights reserved.
+Copyright (c) 2026 Manvendra. All rights reserved.
 
-This repository is made public for viewing purposes only.
-At this time, the code is not licensed for copying, modification, or redistribution.
+These terms apply to the Investment Portfolio Tracker software throughout
+this repository, including the backend and webapp.
 
-You may browse and read the source code, but you do not have permission to:
+Permission is hereby granted to view and read the source code of this
+software for personal, educational, or reference purposes only.
 
-- Copy or reuse the code in your own projects
-- Fork or redistribute the repository
-- Modify and share derivative works
+The following actions are expressly prohibited without prior written
+permission from the copyright holder:
 
-A license may be added in the future, but until then, all rights are reserved.
+- Copying, forking, modifying, merging, or creating derivative works
+- Publishing, distributing, sublicensing, or selling copies of the software
+- Using the software, in whole or in part, in any product or service
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

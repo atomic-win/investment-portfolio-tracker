@@ -63,4 +63,4 @@ The app runs at `http://localhost:3000` and calls the [backend](../backend/READM
 
 ## License
 
-Source-available — view only. See [LICENSE](LICENSE) for details.
+Source-available — view only. See [LICENSE](../../LICENSE) for details.
