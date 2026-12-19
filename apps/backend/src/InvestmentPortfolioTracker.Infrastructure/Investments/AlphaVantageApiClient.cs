@@ -3,7 +3,6 @@ using System.Collections.Immutable;
 using System.Globalization;
 
 using CsvHelper;
-using CsvHelper.Configuration.Attributes;
 
 using InvestmentPortfolioTracker.Core.Investments;
 using InvestmentPortfolioTracker.Domain.Investments;
@@ -11,7 +10,7 @@ using InvestmentPortfolioTracker.Domain.Money;
 
 namespace InvestmentPortfolioTracker.Infrastructure.Investments;
 
-internal sealed class AlphaVantageApiClient : IAssetApiClient<Stock>, IForexApiClient
+internal sealed partial class AlphaVantageApiClient : IAssetApiClient<Stock>, IForexApiClient
 {
 	private readonly string apiKey;
 	private readonly IHttpClientFactory httpClientFactory;
@@ -30,10 +29,9 @@ internal sealed class AlphaVantageApiClient : IAssetApiClient<Stock>, IForexApiC
 		var encodedApiKey = Uri.EscapeDataString(this.apiKey);
 		var requestUri = $"/query?apikey={encodedApiKey}&datatype=csv&function=SYMBOL_SEARCH&keywords={encodedSymbol}";
 
-		using (var reader = new StreamReader(
+		using (var csvReader = CsvReader.Create(
 			await this.CreateClient().GetStreamAsync(requestUri, cancellationToken)))
 		{
-			var csvReader = new CsvReader(reader, CultureInfo.InvariantCulture);
 			var results = csvReader.GetRecords<SymbolSearchResult>().ToList();
 
 			if (results.Count == 0)
@@ -80,10 +78,9 @@ internal sealed class AlphaVantageApiClient : IAssetApiClient<Stock>, IForexApiC
 		var encodedApiKey = Uri.EscapeDataString(this.apiKey);
 		var requestUri = $"/query?apikey={encodedApiKey}&datatype=csv&function=TIME_SERIES_DAILY&symbol={encodedSymbol}";
 
-		using (var reader = new StreamReader(
+		using (var csvReader = CsvReader.Create(
 			await this.CreateClient().GetStreamAsync(requestUri, cancellationToken)))
 		{
-			var csvReader = new CsvReader(reader, CultureInfo.InvariantCulture);
 			var results = csvReader.GetRecords<TimeSeriesResult>().ToList();
 
 			if (results.Count == 0)
@@ -115,11 +112,9 @@ internal sealed class AlphaVantageApiClient : IAssetApiClient<Stock>, IForexApiC
 		var encodedApiKey = Uri.EscapeDataString(this.apiKey);
 		var requestUri = $"/query?apikey={encodedApiKey}&datatype=csv&function=FX_DAILY&from_symbol={from}&to_symbol={to}&outputsize=full";
 
-		using (var reader = new StreamReader(
+		using (var csvReader = CsvReader.Create(
 			await this.CreateClient().GetStreamAsync(requestUri, cancellationToken)))
 		{
-			var csvReader = new CsvReader(reader, CultureInfo.InvariantCulture);
-
 			return csvReader.GetRecords<TimeSeriesResult>()
 				.ToFrozenDictionary(
 					keySelector: x => DateOnly.Parse(x.Timestamp, CultureInfo.InvariantCulture),
@@ -141,27 +136,9 @@ internal sealed class AlphaVantageApiClient : IAssetApiClient<Stock>, IForexApiC
 		return this.httpClientFactory.CreateClient(nameof(AlphaVantageApiClient));
 	}
 
-	private sealed class SymbolSearchResult
-	{
-		[Name("symbol")]
-		public string Symbol { get; init; }
+	[CsvRecord]
+	internal sealed partial record SymbolSearchResult(string Symbol, string Name, string Type, string Currency);
 
-		[Name("name")]
-		public string Name { get; init; }
-
-		[Name("type")]
-		public string Type { get; init; }
-
-		[Name("currency")]
-		public string Currency { get; init; }
-	}
-
-	private sealed class TimeSeriesResult
-	{
-		[Name("timestamp")]
-		public string Timestamp { get; init; }
-
-		[Name("close")]
-		public decimal Close { get; init; }
-	}
+	[CsvRecord]
+	internal sealed partial record TimeSeriesResult(string Timestamp, decimal Close);
 }

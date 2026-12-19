@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-InvestmentPortfolioTracker is a .NET 10 backend API for an investment portfolio tracker, built with FastEndpoints, Autofac, and SQLite.
+InvestmentPortfolioTracker is a .NET 11 backend API for an investment portfolio tracker, built with FastEndpoints, Autofac, and SQLite.
 
 ## Architecture
 
@@ -30,6 +30,7 @@ dotnet test
 ```
 
 All tests use the [TUnit](https://github.com/thomhurst/TUnit) framework with [Verify](https://github.com/VerifyTests/Verify) snapshot testing.
+Review [Verify's exemption criteria](https://github.com/VerifyTests/Verify/blob/main/docs/maintenance-fee.md#exempt) before renewing `SmallRevenue` in `Directory.Build.props`. The end month must be at most 12 months ahead.
 
 ## Adding a New Endpoint
 
@@ -84,6 +85,7 @@ For PATCH endpoints that partially update an entity:
 ## Code Style
 
 - StyleCop and Meziantou analyzers are enforced as errors — `dotnet build` will fail on violations.
+- Match implementation parameter names to their interface declarations (SA1315).
 - Meziantou MA0051 limits methods to 60 lines — extract into private methods if needed.
 - Use `string.Empty` instead of `""`.
 - Use `StringComparison.Ordinal` for string comparisons.
@@ -94,6 +96,7 @@ For PATCH endpoints that partially update an entity:
 ## External APIs
 
 - **AlphaVantage** (`AlphaVantageApiClient`): Single client for stocks, ETFs, and forex. Uses CSV endpoints (`SYMBOL_SEARCH`, `TIME_SERIES_DAILY`, `FX_DAILY`). Implements both `IAssetApiClient<Stock>` and `IForexApiClient`.
+- Use `CsvReader.Create` and `[CsvRecord]` partial types for CsvHelper's generated mappings. Header matching ignores case.
 - **MutualFund API** (`MutualFundApiClient`): Indian mutual fund data from `api.mfapi.in`. Implements `IAssetApiClient<MutualFund>`.
 - Both API clients are wrapped with caching decorators (`CachedAssetApiClient<T>`, `CachedForexApiClient`) and rate persistence via `RateRepository`.
 - Config keys: `InvestmentSettings:AlphaVantageApiKey`, `InvestmentSettings:AlphaVantageBaseUrl`, `InvestmentSettings:MutualFundApiBaseUrl`.

@@ -19,10 +19,10 @@ internal sealed class MutualFundApiClient : IAssetApiClient<MutualFund>
 		this.httpClientFactory = httpClientFactory;
 	}
 
-	public async Task<MutualFund> GetBySymbolAsync(string id, CancellationToken cancellationToken)
+	public async Task<MutualFund> GetBySymbolAsync(string symbol, CancellationToken cancellationToken)
 	{
 		var httpClient = this.httpClientFactory.CreateClient(nameof(MutualFundApiClient));
-		var response = await httpClient.GetAsync($"/mf/{id}/latest", cancellationToken);
+		var response = await httpClient.GetAsync($"/mf/{symbol}/latest", cancellationToken);
 
 		if (response.StatusCode == HttpStatusCode.NotFound)
 		{
@@ -37,17 +37,17 @@ internal sealed class MutualFundApiClient : IAssetApiClient<MutualFund>
 		var apiResponse = await response.Content.ReadFromJsonAsync<MutualFundApiResponse>(cancellationToken);
 
 		return new MutualFund(
-			SchemeCode: id,
+			SchemeCode: symbol,
 			Name: apiResponse.Meta.SchemeName,
 			SchemeType: apiResponse.Meta.SchemeType,
 			SchemeCategory: apiResponse.Meta.SchemeCategory,
 			Currency: Currency.INR);
 	}
 
-	public async Task<IReadOnlyDictionary<DateOnly, decimal>> GetPricesAsync(string schemeCode, CancellationToken cancellationToken)
+	public async Task<IReadOnlyDictionary<DateOnly, decimal>> GetPricesAsync(string symbol, CancellationToken cancellationToken)
 	{
 		var httpClient = this.httpClientFactory.CreateClient(nameof(MutualFundApiClient));
-		var response = await httpClient.GetAsync($"/mf/{schemeCode}", cancellationToken);
+		var response = await httpClient.GetAsync($"/mf/{symbol}", cancellationToken);
 
 		if (response.StatusCode == HttpStatusCode.NotFound)
 		{
@@ -62,7 +62,7 @@ internal sealed class MutualFundApiClient : IAssetApiClient<MutualFund>
 				elementSelector: data => decimal.Parse(data.Nav, CultureInfo.InvariantCulture));
 	}
 
-	public Task<decimal> GetOnOrBeforePriceAsync(string schemeCode, DateOnly date, CancellationToken cancellationToken)
+	public Task<decimal> GetOnOrBeforePriceAsync(string symbol, DateOnly date, CancellationToken cancellationToken)
 	{
 		throw new NotSupportedException();
 	}
