@@ -20,6 +20,8 @@ A client-rendered React SPA for tracking investment portfolios.
 
 ## Getting Started
 
+To run both apps with runtime configuration, see [Docker Compose](../../README.md#docker-compose).
+
 ```bash
 npm ci
 npm run dev

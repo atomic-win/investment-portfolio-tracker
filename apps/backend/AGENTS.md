@@ -24,6 +24,8 @@ bruno/                    # Bruno API collection (YAML format)
 
 Run from `apps/backend` so the .NET CLI picks up the solution and `global.json`.
 
+For containers, use [Docker Compose](../../README.md#docker-compose) from the repository root. The API listens on port 8080 internally and exposes `/health` for Compose. `DB_PATH` points to an existing host SQLite file mounted at `/data/portfolio.db` with pooling and shared cache enabled. Supply the signing key and Alpha Vantage key at runtime only.
+
 ```bash
 dotnet build
 dotnet test

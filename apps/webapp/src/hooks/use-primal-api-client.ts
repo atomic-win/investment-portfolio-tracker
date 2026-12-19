@@ -15,7 +15,8 @@ export const usePrimalApiClient = () => {
 	const { pathname } = useLocation();
 
 	const apiClient = axios.create({
-		baseURL: "http://localhost:5185/api",
+		baseURL:
+			window.__APP_CONFIG__?.apiBaseUrl ?? import.meta.env.VITE_API_BASE_URL,
 		headers: {
 			"Content-type": "application/json",
 		},

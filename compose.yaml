@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./apps/backend
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__DefaultConnection: "Data Source=/data/portfolio.db;Pooling=true;Cache=Shared"
+      TokenIssuerSettings__SecretKey: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+      InvestmentSettings__AlphaVantageApiKey: ${ALPHA_VANTAGE_API_KEY:?Set ALPHA_VANTAGE_API_KEY}
+    volumes:
+      - type: bind
+        source: ${DB_PATH:?Set DB_PATH to the absolute path of an existing SQLite file}
+        target: /data/portfolio.db
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+
+  webapp:
+    build: ./apps/webapp
+    environment:
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID}
+      API_BASE_URL: ${API_BASE_URL:-/api}
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/config.js"]
+      interval: 10s
+      timeout: 3s
+      retries: 5

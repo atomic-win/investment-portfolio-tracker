@@ -1,0 +1,9 @@
+**/bin
+**/obj
+**/TestResults
+**/*.db*
+**/*.sqlite*
+**/.env*
+**/appsettings.Development.json
+tests
+bruno
