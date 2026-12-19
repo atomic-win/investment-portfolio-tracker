@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-InvestmentPortfolioTracker is a .NET 10 backend API for an investment portfolio tracker, built with FastEndpoints, Autofac, and SQLite.
+InvestmentPortfolioTracker is a .NET 11 backend API for an investment portfolio tracker, built with FastEndpoints, Autofac, and SQLite.
 
 ## Architecture
 
@@ -94,6 +94,7 @@ For PATCH endpoints that partially update an entity:
 ## External APIs
 
 - **AlphaVantage** (`AlphaVantageApiClient`): Single client for stocks, ETFs, and forex. Uses CSV endpoints (`SYMBOL_SEARCH`, `TIME_SERIES_DAILY`, `FX_DAILY`). Implements both `IAssetApiClient<Stock>` and `IForexApiClient`.
+- Use `CsvReader.Create` and `[CsvRecord]` partial types for CsvHelper's generated mappings. Header matching ignores case.
 - **MutualFund API** (`MutualFundApiClient`): Indian mutual fund data from `api.mfapi.in`. Implements `IAssetApiClient<MutualFund>`.
 - Both API clients are wrapped with caching decorators (`CachedAssetApiClient<T>`, `CachedForexApiClient`) and rate persistence via `RateRepository`.
 - Config keys: `InvestmentSettings:AlphaVantageApiKey`, `InvestmentSettings:AlphaVantageBaseUrl`, `InvestmentSettings:MutualFundApiBaseUrl`.
