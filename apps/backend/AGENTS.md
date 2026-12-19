@@ -22,6 +22,8 @@ bruno/                    # Bruno API collection (YAML format)
 
 ## Build and Test
 
+Run from `apps/backend` so the .NET CLI picks up the solution and `global.json`.
+
 ```bash
 dotnet build
 dotnet test

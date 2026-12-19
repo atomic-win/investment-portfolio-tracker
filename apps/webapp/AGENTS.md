@@ -14,6 +14,8 @@ A client-rendered SPA for tracking investment portfolios, built with Vite + TanS
 
 ## Quick Reference
 
+Run these commands from `apps/webapp`.
+
 ```bash
 npm run dev          # Start dev server on port 3000
 npm run build        # Type-check (tsc --noEmit) then Vite build
@@ -43,7 +45,7 @@ npm run format       # Biome format only
 ## Architecture
 
 - **Client-rendered SPA** — standard Vite SPA with `index.html` entry point. No server components, no SSR. All data fetching via React Query + axios.
-- **External API** at `http://localhost:5185/api` — a separate .NET backend, not part of this repo.
+- **API** at `http://localhost:5185/api` — run the .NET backend from `apps/backend`.
 - **Auth flow**: Google OAuth token → stored in `localStorage` → sent as `Bearer` token via axios interceptor (`src/hooks/use-primal-api-client.ts`). On 401, token is cleared and user is redirected to `/`.
 - **React Query persistence**: query cache persisted to `localStorage` via `@tanstack/query-async-storage-persister` (configured in `src/router.tsx`).
 

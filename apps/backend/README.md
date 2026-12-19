@@ -1,6 +1,6 @@
 # Investment Portfolio Tracker API
 
-Backend API Server for [Investment Portfolio Tracker WebApp](https://github.com/atomic-win/investment-portfolio-tracker-webapp)
+Backend API for the [Investment Portfolio Tracker webapp](../webapp/README.md).
 
 ## Tech Stack
 
@@ -30,4 +30,4 @@ dotnet test
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](../../LICENSE).

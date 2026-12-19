@@ -1,12 +1,12 @@
 # Investment Portfolio Tracker
 
-A client-heavy SPA for tracking investment portfolios, built with TanStack Start. Migrated from a Next.js App Router application.
+A client-rendered React SPA for tracking investment portfolios.
 
 ## Stack
 
 | Layer         | Technology                                       |
 | ------------- | ------------------------------------------------ |
-| Framework     | TanStack Start (`@tanstack/react-start`)         |
+| Framework     | React                                            |
 | Router        | TanStack Router (file-based routing)             |
 | Data fetching | TanStack Query + axios                           |
 | Tables        | TanStack Table                                   |
@@ -21,11 +21,11 @@ A client-heavy SPA for tracking investment portfolios, built with TanStack Start
 ## Getting Started
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The app runs at `http://localhost:3000` and expects an external API at `http://localhost:5185/api`.
+The app runs at `http://localhost:3000` and calls the [backend](../backend/README.md) at `http://localhost:5185/api`.
 
 ## Scripts
 
