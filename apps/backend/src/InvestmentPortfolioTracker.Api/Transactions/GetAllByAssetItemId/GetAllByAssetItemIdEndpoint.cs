@@ -30,7 +30,7 @@ internal sealed class GetAllByAssetItemIdEndpoint : Endpoint<GetAllByAssetItemId
 
 	public override async Task HandleAsync(
 		GetAllByAssetItemIdRequest req,
-		CancellationToken cancellationToken)
+		CancellationToken ct)
 	{
 		var userId = new UserId(req.UserId);
 		var assetItemId = new AssetItemId(req.AssetItemId);
@@ -38,7 +38,7 @@ internal sealed class GetAllByAssetItemIdEndpoint : Endpoint<GetAllByAssetItemId
 		var assetItem = await this.assetItemRepository.GetByIdAsync(
 			userId,
 			assetItemId,
-			cancellationToken);
+			ct);
 
 		if (assetItem.Id == AssetItemId.Empty)
 		{
@@ -48,9 +48,9 @@ internal sealed class GetAllByAssetItemIdEndpoint : Endpoint<GetAllByAssetItemId
 		var transactions = await this.transactionRepository.GetByAssetItemIdAsync(
 			userId,
 			assetItemId,
-			cancellationToken);
+			ct);
 
-		await this.Send.OkAsync(this.MapToResponses(userId, transactions, req.Currency, cancellationToken), cancellationToken);
+		await this.Send.OkAsync(this.MapToResponses(userId, transactions, req.Currency, ct), ct);
 	}
 
 	private async IAsyncEnumerable<TransactionResponse> MapToResponses(

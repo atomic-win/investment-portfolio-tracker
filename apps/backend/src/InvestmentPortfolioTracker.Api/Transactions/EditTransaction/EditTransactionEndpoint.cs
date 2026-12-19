@@ -23,20 +23,20 @@ internal sealed class EditTransactionEndpoint : Endpoint<EditTransactionRequest>
 
 	public override async Task HandleAsync(
 		EditTransactionRequest req,
-		CancellationToken cancellationToken)
+		CancellationToken ct)
 	{
 		var userId = new UserId(req.UserId);
 		var assetItemId = new AssetItemId(req.AssetItemId);
 		var transactionId = new TransactionId(req.TransactionId);
 
-		var assetItem = await this.assetItemRepository.GetByIdAsync(userId, assetItemId, cancellationToken);
+		var assetItem = await this.assetItemRepository.GetByIdAsync(userId, assetItemId, ct);
 		if (assetItem.Id == AssetItemId.Empty)
 		{
 			this.ThrowError(ErrorFactory.AssetItemNotFound("assetItemId"), StatusCodes.Status404NotFound);
 		}
 
 		var existingTransaction = await this.transactionRepository.GetByIdAsync(
-			userId, assetItemId, transactionId, cancellationToken);
+			userId, assetItemId, transactionId, ct);
 		if (existingTransaction.Id == TransactionId.Empty)
 		{
 			this.ThrowError(ErrorFactory.TransactionNotFound(), StatusCodes.Status404NotFound);
@@ -56,9 +56,9 @@ internal sealed class EditTransactionEndpoint : Endpoint<EditTransactionRequest>
 				units: normalized.Units,
 				price: normalized.Price,
 				amount: normalized.Amount),
-			cancellationToken);
+			ct);
 
-		await this.Send.NoContentAsync(cancellation: cancellationToken);
+		await this.Send.NoContentAsync(cancellation: ct);
 	}
 
 	private NormalizedTransaction NormalizeRequest(

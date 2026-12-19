@@ -23,12 +23,12 @@ internal sealed class AddTransactionEndpoint : Endpoint<AddTransactionRequest, T
 
 	public override async Task HandleAsync(
 		AddTransactionRequest req,
-		CancellationToken cancellationToken)
+		CancellationToken ct)
 	{
 		var userId = new UserId(req.UserId);
 		var assetItemId = new AssetItemId(req.AssetItemId);
 
-		var assetItem = await this.assetItemRepository.GetByIdAsync(userId, assetItemId, cancellationToken);
+		var assetItem = await this.assetItemRepository.GetByIdAsync(userId, assetItemId, ct);
 		if (assetItem.Id == AssetItemId.Empty)
 		{
 			this.ThrowError(ErrorFactory.AssetItemNotFound("assetItemId"), StatusCodes.Status404NotFound);
@@ -45,7 +45,7 @@ internal sealed class AddTransactionEndpoint : Endpoint<AddTransactionRequest, T
 			units,
 			price,
 			amount,
-			cancellationToken);
+			ct);
 
 		var response = new TransactionResponse(
 			transaction.Id.Value,
@@ -60,7 +60,7 @@ internal sealed class AddTransactionEndpoint : Endpoint<AddTransactionRequest, T
 		await this.Send.CreatedAtAsync(
 			$"/api/asset-items/{req.AssetItemId}/transactions/{transaction.Id.Value}",
 			responseBody: response,
-			cancellation: cancellationToken);
+			cancellation: ct);
 	}
 
 	private (decimal Units, decimal Price, decimal Amount) NormalizeAmounts(AddTransactionRequest req)

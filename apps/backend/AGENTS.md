@@ -85,6 +85,7 @@ For PATCH endpoints that partially update an entity:
 ## Code Style
 
 - StyleCop and Meziantou analyzers are enforced as errors — `dotnet build` will fail on violations.
+- Match implementation parameter names to their interface declarations (SA1315).
 - Meziantou MA0051 limits methods to 60 lines — extract into private methods if needed.
 - Use `string.Empty` instead of `""`.
 - Use `StringComparison.Ordinal` for string comparisons.

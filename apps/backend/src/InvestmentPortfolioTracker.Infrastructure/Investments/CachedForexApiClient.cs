@@ -24,39 +24,39 @@ internal sealed class CachedForexApiClient : IForexApiClient
 	}
 
 	public async Task<IReadOnlyDictionary<DateOnly, decimal>> GetForexRatesAsync(
-		Currency fromCurrency,
-		Currency toCurrency,
+		Currency from,
+		Currency to,
 		CancellationToken cancellationToken)
 	{
-		if (fromCurrency == toCurrency)
+		if (from == to)
 		{
 			return ImmutableDictionary<DateOnly, decimal>.Empty;
 		}
 
 		return await this.cache.GetOrCreateAsync(
-			CacheKeyExtensions.ForexRatesKey(fromCurrency, toCurrency),
+			CacheKeyExtensions.ForexRatesKey(from, to),
 			async entry => await this.rateRepository.GetOrFetchRatesAsync(
-				$"{fromCurrency}{toCurrency}",
+				$"{from}{to}",
 				RateType.Forex,
-				async ct => await this.forexApiClient.GetForexRatesAsync(fromCurrency, toCurrency, ct),
+				async ct => await this.forexApiClient.GetForexRatesAsync(from, to, ct),
 				cancellationToken),
 			cancellationToken: cancellationToken);
 	}
 
 	public async Task<decimal> GetOnOrBeforeForexRateAsync(
-		Currency fromCurrency,
-		Currency toCurrency,
+		Currency from,
+		Currency to,
 		DateOnly date,
 		CancellationToken cancellationToken)
 	{
-		if (fromCurrency == toCurrency)
+		if (from == to)
 		{
 			return 1m;
 		}
 
 		return await this.cache.GetOrCreateAsync(
-			CacheKeyExtensions.ForexOnOrBeforeRateKey(fromCurrency, toCurrency, date),
-			async entry => await this.GetOnOrBeforeForexRateInternalAsync(fromCurrency, toCurrency, date, cancellationToken),
+			CacheKeyExtensions.ForexOnOrBeforeRateKey(from, to, date),
+			async entry => await this.GetOnOrBeforeForexRateInternalAsync(from, to, date, cancellationToken),
 			cancellationToken: cancellationToken);
 	}
 

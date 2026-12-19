@@ -24,7 +24,7 @@ internal sealed class GetTransactionByIdEndpoint : Endpoint<GetTransactionByIdRe
 
 	public override async Task HandleAsync(
 		GetTransactionByIdRequest req,
-		CancellationToken cancellationToken)
+		CancellationToken ct)
 	{
 		var userId = new UserId(req.UserId);
 
@@ -32,7 +32,7 @@ internal sealed class GetTransactionByIdEndpoint : Endpoint<GetTransactionByIdRe
 			userId,
 			new AssetItemId(req.AssetItemId),
 			new TransactionId(req.TransactionId),
-			cancellationToken);
+			ct);
 
 		if (transaction.Id == TransactionId.Empty)
 		{
@@ -43,8 +43,8 @@ internal sealed class GetTransactionByIdEndpoint : Endpoint<GetTransactionByIdRe
 			userId,
 			this.transactionAmountCalculator,
 			req.Currency,
-			cancellationToken);
+			ct);
 
-		await this.Send.OkAsync(response, cancellationToken);
+		await this.Send.OkAsync(response, ct);
 	}
 }

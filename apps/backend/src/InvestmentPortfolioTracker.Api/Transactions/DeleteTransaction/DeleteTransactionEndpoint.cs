@@ -17,7 +17,7 @@ internal sealed class DeleteTransactionEndpoint : Endpoint<DeleteTransactionRequ
 		this.transactionRepository = transactionRepository;
 	}
 
-	public override async Task HandleAsync(DeleteTransactionRequest req, CancellationToken cancellationToken)
+	public override async Task HandleAsync(DeleteTransactionRequest req, CancellationToken ct)
 	{
 		var userId = new UserId(req.UserId);
 		var assetItemId = new AssetItemId(req.AssetItemId);
@@ -27,7 +27,7 @@ internal sealed class DeleteTransactionEndpoint : Endpoint<DeleteTransactionRequ
 			userId,
 			assetItemId,
 			transactionId,
-			cancellationToken);
+			ct);
 
 		if (transaction.Id == TransactionId.Empty)
 		{
@@ -38,8 +38,8 @@ internal sealed class DeleteTransactionEndpoint : Endpoint<DeleteTransactionRequ
 			userId,
 			assetItemId,
 			transactionId,
-			cancellationToken);
+			ct);
 
-		await this.Send.NoContentAsync(cancellation: cancellationToken);
+		await this.Send.NoContentAsync(cancellation: ct);
 	}
 }
