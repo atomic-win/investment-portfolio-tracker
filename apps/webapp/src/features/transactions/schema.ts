@@ -14,7 +14,7 @@ export type EditTransactionRequest = z.infer<typeof TransactionFormSchema> & {
 export const TransactionFormSchema = z
 	.object({
 		date: z.coerce.date({
-			required_error: "Transaction date is required",
+			error: "Transaction date is required",
 		}),
 		name: z
 			.string()
@@ -25,7 +25,7 @@ export const TransactionFormSchema = z
 				message: "Transaction name must be at most 1000 characters",
 			}),
 		transactionType: z.nativeEnum(TransactionType, {
-			required_error: "Transaction type is required",
+			error: "Transaction type is required",
 		}),
 		units: z.coerce.number().min(0, {
 			message: "Units must be at least 0",
@@ -41,28 +41,25 @@ export const TransactionFormSchema = z
 		if (isAmountRequired(data.transactionType)) {
 			if (data.amount <= 0) {
 				ctx.addIssue({
-					code: "invalid_arguments",
+					code: "custom",
 					message: `Amount must be greater than 0 for ${data.transactionType} transactions`,
 					path: ["amount"],
-					argumentsError: new z.ZodError([]),
 				});
 			}
 		} else {
 			if (data.units <= 0) {
 				ctx.addIssue({
-					code: "invalid_arguments",
+					code: "custom",
 					message: `Units must be greater than 0 for ${data.transactionType} transactions`,
 					path: ["units"],
-					argumentsError: new z.ZodError([]),
 				});
 			}
 
 			if (data.price <= 0) {
 				ctx.addIssue({
-					code: "invalid_arguments",
+					code: "custom",
 					message: `Price must be greater than 0 for ${data.transactionType} transactions`,
 					path: ["price"],
-					argumentsError: new z.ZodError([]),
 				});
 			}
 		}
