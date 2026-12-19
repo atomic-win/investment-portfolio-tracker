@@ -52,6 +52,7 @@ var builder = WebApplication.CreateBuilder(args);
 	builder.Services.AddSingleton(TimeProvider.System);
 
 	builder.Services.AddAuthorization();
+	builder.Services.AddHealthChecks();
 
 	builder.Services
 		.AddInfrastructure(builder.Configuration);
@@ -78,6 +79,7 @@ var app = builder.Build();
 	app.UseAuthentication();
 	app.UseCors();
 	app.UseAuthorization();
+	app.MapHealthChecks("/health");
 	app.UseFastEndpoints(c =>
 	{
 		c.Serializer.Options.Converters.Add(new JsonStringEnumConverter());

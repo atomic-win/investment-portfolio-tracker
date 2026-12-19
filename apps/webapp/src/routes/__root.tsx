@@ -22,7 +22,12 @@ function RootComponent() {
 
 	return (
 		<QueryClientProvider client={queryClient}>
-			<GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+			<GoogleOAuthProvider
+				clientId={
+					window.__APP_CONFIG__?.googleClientId ??
+					import.meta.env.VITE_GOOGLE_CLIENT_ID
+				}
+			>
 				<SidebarProvider>
 					<AppSidebar />
 					<main className="flex flex-1 flex-col gap-4 p-4 pt-0">

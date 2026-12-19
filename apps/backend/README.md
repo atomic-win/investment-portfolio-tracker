@@ -4,11 +4,13 @@ Backend API for the [Investment Portfolio Tracker webapp](../webapp/README.md).
 
 ## Tech Stack
 
-- .NET 10, FastEndpoints, Autofac, SQLite, HybridCache
+- .NET 11, FastEndpoints, Autofac, SQLite, HybridCache
 - TUnit + Verify for snapshot testing
 - WireMock.Net for external API mocking in E2E tests
 
 ## Getting Started
+
+To run both apps in containers, see [Docker Compose](../../README.md#docker-compose).
 
 ```bash
 dotnet build

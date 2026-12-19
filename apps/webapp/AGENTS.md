@@ -45,7 +45,7 @@ npm run format       # Biome format only
 ## Architecture
 
 - **Client-rendered SPA** — standard Vite SPA with `index.html` entry point. No server components, no SSR. All data fetching via React Query + axios.
-- **API** at `http://localhost:5185/api` — run the .NET backend from `apps/backend`.
+- **API** at `http://localhost:5185/api` in native development or `/api` via Nginx in Compose.
 - **Auth flow**: Google OAuth token → stored in `localStorage` → sent as `Bearer` token via axios interceptor (`src/hooks/use-primal-api-client.ts`). On 401, token is cleared and user is redirected to `/`.
 - **React Query persistence**: query cache persisted to `localStorage` via `@tanstack/query-async-storage-persister` (configured in `src/router.tsx`).
 
@@ -156,7 +156,7 @@ Query key conventions: `["assetitems", ...]`, `["valuations", ...]`, `["users", 
 ### API Client
 
 `usePrimalApiClient()` returns an axios instance configured with:
-- Base URL: `http://localhost:5185/api`
+- Base URL: `window.__APP_CONFIG__?.apiBaseUrl` or `import.meta.env.VITE_API_BASE_URL` for native development
 - Auto-attached Bearer token from localStorage
 - 401 interceptor that clears token and redirects
 
@@ -207,9 +207,13 @@ The shared `DataTable` component (`src/components/ui/data-table.tsx`) supports s
 
 | Variable               | Required | Purpose                                  |
 | ---------------------- | -------- | ---------------------------------------- |
-| `VITE_GOOGLE_CLIENT_ID`| Yes      | Google OAuth client ID                   |
+| `VITE_GOOGLE_CLIENT_ID`| Native   | Google OAuth client ID for Vite          |
+| `GOOGLE_CLIENT_ID`     | Docker   | Google OAuth client ID at startup        |
+| `VITE_API_BASE_URL`    | Native   | API base URL from `apps/webapp/.env`     |
+| `API_BASE_URL`         | Docker   | Browser-facing API base URL (default `/api`) |
 
-Set in `.env.local` (gitignored). The `.env` file contains an empty placeholder.
+For native development, set `VITE_GOOGLE_CLIENT_ID` in `.env.local` (gitignored).
+In [Docker Compose](../../README.md#docker-compose), Nginx validates `GOOGLE_CLIENT_ID` and renders `config.js.template` at startup. `/config.js` loads before React and must contain only public settings. The native `public/config.js` placeholder leaves Vite defaults in effect.
 
 ## Gotchas
 
@@ -218,7 +222,7 @@ Set in `.env.local` (gitignored). The `.env` file contains an empty placeholder.
 3. **Route path strings** — managed by the TanStack Router Vite plugin. Don't manually edit the path string in `createFileRoute('/...')`.
 4. **Build = type-check + build** — `npm run build` runs `tsc --noEmit` before `vite build`.
 5. **`routeTree.gen.ts`** — auto-generated, do not edit. It regenerates on dev server start and during build.
-6. **External API dependency** — the app requires the .NET API running at `http://localhost:5185` for full functionality.
+6. **External API dependency** — native development requires the .NET API at `http://localhost:5185`; Compose proxies `/api/` to `backend:8080`.
 7. **No `"use client"` directives** — this is a Vite SPA with no RSC/SSR. Do not add `"use client"` directives to any files. When adding new shadcn components, remove any `"use client"` directives they include.
 8. **shadcn/ui uses Base UI** — this project uses `@base-ui/react`, not Radix. Components use `render` prop for composition (not `asChild`). When adding shadcn components, ensure they are compatible with the Base UI primitives used in this project.
 
