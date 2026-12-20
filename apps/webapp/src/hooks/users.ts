@@ -1,15 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { usePrimalApiClient } from "@/hooks/use-primal-api-client";
+import { useApiClient } from "@/hooks/use-api-client";
 import type { Locale, User } from "@/types";
 
 export function useUserQuery() {
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useQuery({
 		queryKey: ["users", "me"],
 		queryFn: async () => {
-			const response = await primalApiClient.get<User>("users/me");
+			const response = await apiClient.get<User>("users/me");
 			return {
 				...response.data,
 				preferredLocale: convertToClientLocale(response.data.preferredLocale),
@@ -20,7 +20,7 @@ export function useUserQuery() {
 
 export function useUpdateUserMutation() {
 	const queryClient = useQueryClient();
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useMutation({
 		mutationFn: async (
@@ -34,7 +34,7 @@ export function useUpdateUserMutation() {
 						preferredLocale: convertToServerLocale(user.preferredLocale),
 					}
 				: user;
-			await primalApiClient.patch("users/me", data);
+			await apiClient.patch("users/me", data);
 		},
 		async onSuccess() {
 			await queryClient.invalidateQueries({

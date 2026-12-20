@@ -8,7 +8,7 @@ import axios from "axios";
 
 import { useAccessToken } from "@/hooks/use-access-token";
 
-export const usePrimalApiClient = () => {
+export const useApiClient = () => {
 	const [accessToken, , removeAccessToken] = useAccessToken();
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();

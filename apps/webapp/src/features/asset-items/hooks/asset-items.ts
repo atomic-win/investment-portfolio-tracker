@@ -10,16 +10,16 @@ import type {
 	AddAssetItemRequest,
 	EditAssetItemRequest,
 } from "@/features/asset-items/schema";
-import { usePrimalApiClient } from "@/hooks/use-primal-api-client";
+import { useApiClient } from "@/hooks/use-api-client";
 import { type AssetItem, AssetType } from "@/types";
 
 export function useAllAssetItemsQuery() {
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useQuery({
 		queryKey: ["assetitems", "all"],
 		queryFn: async () => {
-			const response = await primalApiClient.get("asset-items");
+			const response = await apiClient.get("asset-items");
 			return response.data as AssetItem[];
 		},
 	});
@@ -27,7 +27,7 @@ export function useAllAssetItemsQuery() {
 
 export function useAddAssetItemMutation() {
 	const queryClient = useQueryClient();
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useMutation({
 		mutationFn: async (assetItem: AddAssetItemRequest) => {
@@ -44,7 +44,7 @@ export function useAddAssetItemMutation() {
 									: assetItem.symbol,
 						};
 
-			await primalApiClient.post(
+			await apiClient.post(
 				"asset-items",
 				_.omit(requestBody, ["schemeCode", "symbol"]),
 			);
@@ -59,11 +59,11 @@ export function useAddAssetItemMutation() {
 
 export function useDeleteAssetItemMutation() {
 	const queryClient = useQueryClient();
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useMutation({
 		mutationFn: async (assetItemId: string) => {
-			await primalApiClient.delete(`asset-items/${assetItemId}`);
+			await apiClient.delete(`asset-items/${assetItemId}`);
 		},
 		onSuccess: async (_data, assetItemId) => {
 			queryClient.removeQueries({
@@ -77,11 +77,11 @@ export function useDeleteAssetItemMutation() {
 
 export function useEditAssetItemMutation() {
 	const queryClient = useQueryClient();
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useMutation({
 		mutationFn: async ({ assetItemId, ...data }: EditAssetItemRequest) => {
-			await primalApiClient.patch(`asset-items/${assetItemId}`, data);
+			await apiClient.patch(`asset-items/${assetItemId}`, data);
 		},
 		onSuccess: async (_data, { assetItemId }) => {
 			await refreshAssetItem(queryClient, { assetItemId });
