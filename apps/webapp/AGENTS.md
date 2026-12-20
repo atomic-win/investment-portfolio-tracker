@@ -210,7 +210,6 @@ The shared `DataTable` component (`src/components/ui/data-table.tsx`) supports s
 | `VITE_GOOGLE_CLIENT_ID`| Native   | Google OAuth client ID for Vite          |
 | `GOOGLE_CLIENT_ID`     | Docker   | Google OAuth client ID at startup        |
 | `VITE_API_BASE_URL`    | Native   | API base URL from `apps/webapp/.env`     |
-| `API_BASE_URL`         | Docker   | Browser-facing API base URL (default `/api`) |
 
 For native development, set `VITE_GOOGLE_CLIENT_ID` in `.env.local` (gitignored).
 In [Docker Compose](../../README.md#docker-compose), Nginx validates `GOOGLE_CLIENT_ID` and renders `config.js.template` at startup. `/config.js` loads before React and must contain only public settings. The native `public/config.js` placeholder leaves Vite defaults in effect.

@@ -11,7 +11,6 @@ From the repository root, export these variables in your shell or copy
 | Variable | Purpose |
 | --- | --- |
 | `GOOGLE_CLIENT_ID` | Public Google OAuth web client ID. Authorize `http://localhost:3000` as a JavaScript origin. |
-| `API_BASE_URL` | Optional browser-facing API base URL. Defaults to `/api` through Nginx. |
 | `JWT_SECRET_KEY` | Private signing key. Use a stable, randomly generated value such as 64 random hex characters. |
 | `ALPHA_VANTAGE_API_KEY` | Private Alpha Vantage API key. |
 | `DB_PATH` | Absolute host path to an existing writable SQLite file. Quote paths containing spaces. |
