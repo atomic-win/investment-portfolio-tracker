@@ -23,7 +23,6 @@ services:
     build: ./apps/webapp
     environment:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID}
-      API_BASE_URL: ${API_BASE_URL:-/api}
     ports:
       - "127.0.0.1:3000:80"
     depends_on:

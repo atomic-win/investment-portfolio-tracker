@@ -1,4 +1,4 @@
 window.__APP_CONFIG__ = {
 	googleClientId: "${GOOGLE_CLIENT_ID}",
-	apiBaseUrl: "${API_BASE_URL}",
+	apiBaseUrl: "/api",
 };
