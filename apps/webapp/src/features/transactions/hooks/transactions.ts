@@ -6,14 +6,14 @@ import type {
 	AddTransactionRequest,
 	EditTransactionRequest,
 } from "@/features/transactions/schema";
-import { usePrimalApiClient } from "@/hooks/use-primal-api-client";
+import { useApiClient } from "@/hooks/use-api-client";
 import type { Transaction } from "@/types";
 
 export function useAssetItemTransactionsQuery(
 	assetItemId: string,
 	currency: string | undefined,
 ) {
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useQuery({
 		queryKey: [
@@ -25,7 +25,7 @@ export function useAssetItemTransactionsQuery(
 			},
 		],
 		queryFn: async () => {
-			const response = await primalApiClient.get(
+			const response = await apiClient.get(
 				`asset-items/${assetItemId}/transactions?currency=${currency}`,
 			);
 			return response.data as Transaction[];
@@ -44,7 +44,7 @@ export function useTransactionQuery(
 	transactionId: string,
 	currency: string | undefined,
 ) {
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useQuery({
 		queryKey: [
@@ -57,7 +57,7 @@ export function useTransactionQuery(
 			},
 		],
 		queryFn: async () => {
-			const response = await primalApiClient.get(
+			const response = await apiClient.get(
 				`asset-items/${assetItemId}/transactions/${transactionId}?currency=${currency}`,
 			);
 			return response.data as Transaction;
@@ -68,11 +68,11 @@ export function useTransactionQuery(
 
 export function useAddTransactionMutation() {
 	const queryClient = useQueryClient();
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useMutation({
 		mutationFn: async (transaction: AddTransactionRequest) => {
-			await primalApiClient.post(
+			await apiClient.post(
 				`asset-items/${transaction.assetItemId}/transactions`,
 				{
 					...transaction,
@@ -87,11 +87,11 @@ export function useAddTransactionMutation() {
 
 export function useEditTransactionMutation() {
 	const queryClient = useQueryClient();
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useMutation({
 		mutationFn: async (request: EditTransactionRequest) => {
-			await primalApiClient.patch(
+			await apiClient.patch(
 				`asset-items/${request.assetItemId}/transactions/${request.transactionId}`,
 				_.omit(request, ["assetItemId", "transactionId", "date"]),
 			);
@@ -103,14 +103,14 @@ export function useEditTransactionMutation() {
 
 export function useDeleteTransactionMutation() {
 	const queryClient = useQueryClient();
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 
 	return useMutation({
 		mutationFn: async (request: {
 			assetItemId: string;
 			transactionId: string;
 		}) => {
-			await primalApiClient.delete(
+			await apiClient.delete(
 				`asset-items/${request.assetItemId}/transactions/${request.transactionId}`,
 			);
 		},

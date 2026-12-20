@@ -2,17 +2,17 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 
 import { useAccessToken } from "@/hooks/use-access-token";
-import { usePrimalApiClient } from "@/hooks/use-primal-api-client";
+import { useApiClient } from "@/hooks/use-api-client";
 
 export const useLogInMutation = () => {
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 	const [, setAccessToken] = useAccessToken();
 	const queryClient = useQueryClient();
 	const router = useRouter();
 
 	return useMutation({
 		mutationFn: async (idToken: string) => {
-			const response = await primalApiClient.post("auth/login/google", {
+			const response = await apiClient.post("auth/login/google", {
 				idToken,
 			});
 

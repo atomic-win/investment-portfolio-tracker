@@ -46,7 +46,7 @@ npm run format       # Biome format only
 
 - **Client-rendered SPA** — standard Vite SPA with `index.html` entry point. No server components, no SSR. All data fetching via React Query + axios.
 - **API** at `http://localhost:5185/api` in native development or `/api` via Nginx in Compose.
-- **Auth flow**: Google OAuth token → stored in `localStorage` → sent as `Bearer` token via axios interceptor (`src/hooks/use-primal-api-client.ts`). On 401, token is cleared and user is redirected to `/`.
+- **Auth flow**: Google OAuth token → stored in `localStorage` → sent as `Bearer` token via axios interceptor (`src/hooks/use-api-client.ts`). On 401, token is cleared and user is redirected to `/`.
 - **React Query persistence**: query cache persisted to `localStorage` via `@tanstack/query-async-storage-persister` (configured in `src/router.tsx`).
 
 ## Project Structure
@@ -86,7 +86,7 @@ src/
 ├── hooks/                     # Shared hooks
 │   ├── use-access-token.ts    # localStorage-backed access token
 │   ├── use-demo-mode.ts       # localStorage-backed valuation demo factor
-│   ├── use-primal-api-client.ts # Axios instance with auth interceptor
+│   ├── use-api-client.ts # Axios instance with auth interceptor
 │   ├── use-log-in-mutation.ts
 │   ├── use-log-out-mutation.ts
 │   └── users.ts               # useUserQuery, useUpdateUserMutation
@@ -155,7 +155,7 @@ Query key conventions: `["assetitems", ...]`, `["valuations", ...]`, `["users", 
 
 ### API Client
 
-`usePrimalApiClient()` returns an axios instance configured with:
+`useApiClient()` returns an axios instance configured with:
 - Base URL: `window.__APP_CONFIG__?.apiBaseUrl` or `import.meta.env.VITE_API_BASE_URL` for native development
 - Auto-attached Bearer token from localStorage
 - 401 interceptor that clears token and redirects

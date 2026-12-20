@@ -17,8 +17,8 @@ vi.mock("@/hooks/use-demo-mode", () => ({
 	useDemoMode: vi.fn(),
 }));
 
-vi.mock("@/hooks/use-primal-api-client", () => ({
-	usePrimalApiClient: () => ({
+vi.mock("@/hooks/use-api-client", () => ({
+	useApiClient: () => ({
 		get: vi.fn(() => {
 			throw new Error("Demo mode must not need a network request");
 		}),

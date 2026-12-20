@@ -1,7 +1,6 @@
 import { useQueries } from "@tanstack/react-query";
-
+import { useApiClient } from "@/hooks/use-api-client";
 import { useDemoMode } from "@/hooks/use-demo-mode";
-import { usePrimalApiClient } from "@/hooks/use-primal-api-client";
 import type { AssetItem, Valuation } from "@/types";
 
 export default function useValuationsQueries(
@@ -10,7 +9,7 @@ export default function useValuationsQueries(
 	currency: string | undefined,
 	idSelector: (assetItem: AssetItem) => string,
 ) {
-	const primalApiClient = usePrimalApiClient();
+	const apiClient = useApiClient();
 	const [demoModeFactor] = useDemoMode();
 	const multiplier = demoModeFactor ?? 1;
 	assetItemIds = (assetItemIds || []).sort();
@@ -28,7 +27,7 @@ export default function useValuationsQueries(
 				},
 			],
 			queryFn: async () => {
-				const response = await primalApiClient.get(
+				const response = await apiClient.get(
 					`asset-items/valuations?${assetItemIds
 						.map((id) => `assetItemIds=${id}`)
 						.join("&")}&currency=${currency}`,
